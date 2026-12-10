@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Pequod Nautical Themes</title>
+  <rect x="2" y="2" width="124" height="124" rx="22" fill="#102636"/>
+  <rect x="2" y="2" width="124" height="124" rx="22" fill="none" stroke="#D9A441" stroke-width="3"/>
+  <g transform="translate(10 26) scale(0.42)" opacity="1"><path d="M16 86 C14 64 30 44 58 34 C84 24 118 26 146 38 C166 46 184 58 196 68 L214 44 C226 30 240 36 236 52 C233 63 226 70 218 74 C226 82 230 94 222 102 C214 110 204 108 196 100 C184 114 162 124 134 126 C100 129 62 124 40 110 C24 102 17 96 16 86 Z" fill="#EDE3C8"/><path d="M84 104 C94 118 108 124 122 122 C112 111 98 103 84 104 Z" fill="#D9A441" opacity="0.55"/><path d="M26 94 C40 102 58 105 78 104" fill="none" stroke="#102636" stroke-width="2.4000000000000004"/><circle cx="52" cy="74" r="5" fill="#102636"/></g>
+  <g fill="none" stroke="#5FB8A6" stroke-width="4" stroke-linecap="round">
+    <path d="M14 104 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
+    <path d="M24 116 q8 -9 16 0 t16 0 t16 0 t16 0" opacity="0.7"/>
+  </g>
+  <path d="M104 14 l0 12 M98 20 l12 0" stroke="#EFC25E" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<idea-plugin>
+  <id>com.willcraig.pequod.themes</id>
+  <name>Pequod Nautical Themes</name>
+  <vendor>Will Craig</vendor>
+  <description><![CDATA[
+    Three Moby Dick-inspired IntelliJ themes: <b>Pequod Night</b> (abyssal dark), <b>Nantucket Parchment</b> (light sea chart) and <b>Ahab's Storm</b> (high-contrast dark).
+    Deep-ocean blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber and a white-whale accent.
+    <i>"Call me Ishmael. Some years ago &mdash; never mind how long precisely&hellip;"</i>
+    Full UI themes with matching editor schemes tuned for readable all-day coding.
+  ]]></description>
+  <change-notes><![CDATA[
+    <ul>
+      <li>Initial release: Pequod Night, Nantucket Parchment and Ahab's Storm.</li>
+    </ul>
+  ]]></change-notes>
+  <idea-version since-build="242" until-build="252.*"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="com.willcraig.pequod.PequodNight" path="/themes/PequodNight.theme.json"/>
+    <themeProvider id="com.willcraig.pequod.NantucketParchment" path="/themes/NantucketParchment.theme.json"/>
+    <themeProvider id="com.willcraig.pequod.AhabsStorm" path="/themes/AhabsStorm.theme.json"/>
+    <bundledColorScheme id="Pequod Night" path="colors/PequodNight.xml"/>
+    <bundledColorScheme id="Nantucket Parchment" path="colors/NantucketParchment.xml"/>
+    <bundledColorScheme id="Ahab's Storm" path="colors/AhabsStorm.xml"/>
+  </extensions>
+</idea-plugin>
