@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+Dracula-Colorful-inspired syntax rework (Will's favorite palette direction):
+
+- Every syntax category now has its own vivid, saturated hue — coral keywords, kelp-green strings, lantern-orange numbers, bioluminescent-cyan types, aqua interfaces, squid-violet functions, orchid parameters, chart-blue fields, harpoon-red constants, lantern-yellow annotations, lime enums, magenta preprocessor — translated into sea-flavored versions of the Dracula palette (no copied hex values).
+- Contrast raised: all main syntax colors are now ≥7:1 against their editor background (Pequod Night min 7.27:1, Parchment min 7.30:1, Storm min 9.40:1).
+- Parchment and Storm get the same hue variety, deepened/brightened to their backgrounds.
+- More colorful UI accents: squid-violet selection, coral tab underlines, vivid file colors, coral-to-cyan progress bars, rainbow brackets (coral `{}` / cyan `[]` / violet `()`), cyan links and scrollbar thumbs.
+- Console ANSI colors remapped to the new vivid hues. All language coverage unchanged.
+
 ## 1.0.0
 
 First release — three complete nautical themes with matching editor schemes.

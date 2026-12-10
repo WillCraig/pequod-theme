@@ -82,9 +82,11 @@ def row(p, y):
     # progress bar sample
     px, py = 28, y + ROW_H - 40
     out.append(f'<rect x="{px}" y="{py}" width="320" height="10" rx="5" fill="{p["lineSoft"]}"/>')
-    out.append(f'<rect x="{px}" y="{py}" width="210" height="10" rx="5" fill="{p["brass"]}"/>')
+    e=p["syntax"]
+    out.append(f'<rect x="{px}" y="{py}" width="210" height="10" rx="5" fill="{e["keyword"]}"/>')
+    out.append(f'<rect x="{px+150}" y="{py}" width="60" height="10" fill="{e["type"]}"/>')
     out.append(f'<text x="{px + 332}" y="{py + 10}" font-family="DejaVu Sans, sans-serif" font-size="14" fill="{p["inkSoft"]}">'
-               f'lantern-amber progress · default-button brass · contrast ink/editor {gt.contrast(p["ink"], p["editor"]):.1f}:1</text>')
+               f'coral-to-cyan progress · default-button brass · contrast ink/editor {gt.contrast(p["ink"], p["editor"]):.1f}:1</text>')
     return "".join(out)
 
 def main():

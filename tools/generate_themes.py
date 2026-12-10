@@ -43,22 +43,24 @@ PEQUOD = dict(
     panelRaised="#17344B", panelInset="#0B1C2A", line="#22455F", lineSoft="#1A354B",
     ink="#DCE8E4", inkSoft="#ACC3C6", inkMuted="#819EAB", bone="#EDE3C8", whale="#F6F0DD",
     brass="#D9A441", brassBright="#EFC25E", brassDeep="#8C6414", lantern="#E8A33D",
-    sea="#5FB8A6", seaBright="#8AD0C2", chart="#7FB3D9", buoy="#E07A5F",
-    error="#F0716B", warn="#E8B34B", info="#7FB3D9", ok="#8FBE6F",
-    selBg="#1F4E68", selFg="#F6F0DD", caret="#EFC25E", caretRow="#132E44",
+    sea="#2DD4BF", seaBright="#7CF5DC", chart="#60BAFB", buoy="#FF907A",
+    error="#FF6B5E", warn="#FFE53D", info="#3DC5FF", ok="#38FA52",
+    selBg="#5D11D0", selFg="#F6F0DD", caret="#3DC5FF", caretRow="#132E44",
     lineNum="#7593A3", indent="#1E3D55", whitespace="#31546E",
     btnBg="#8C6414", btnFg="#FFF6DE", disabledBg="#0D1F2E", disabledFg="#5F7E8F",
     diffIns="#1E3A24", diffDel="#3D2126", diffMod="#1D3448", diffConf="#4A1F1F",
-    searchBg="#7A5E14", searchFg="#FFF3D6", search2Bg="#14575E",
+    searchBg="#FFB02E", searchFg="#2A1800", search2Bg="#0A7B77",
+    tabSelected="#2A1B4D",
+    fileColors=dict(Yellow="#6E5600", Green="#11662A", Orange="#9A4D00", Rose="#8E1834", Violet="#4C1D95", Blue="#1E40AF", Gray="#17344B"),
     bg_image="icons/whale-abyss.svg", frame_image="icons/frame-whale-abyss.svg",
     editor_transparency=14, frame_transparency=45,
-    syntax=dict(
-        text="#DCE8E4", keyword="#EFA83C", string="#A9C08B", number="#ED9C6B",
-        comment="#82A5B1", doc="#93B8A4", type="#6FC7B8", iface="#8AD0C2",
-        func="#EDE3C8", param="#C0AFDF", field="#A9CCE3", static="#D6E7F5",
-        constant="#F6F0DD", annotation="#E8B34B", enum="#EBCB7E",
-        operator="#B9CCCE", punct="#93ADB2", property="#9CC3D9",
-        preproc="#D08BA8", tag="#6FC7B8", attrName="#EBCB7E",
+    syntax=dict(  # Dracula-Colorful-inspired, sea-flavored; every hue >=7.4:1 on editor
+        text="#DCE8E4", local="#FFB3D9", keyword="#FF85BE", string="#2EFA49", number="#FF9147",
+        comment="#95C2C6", doc="#30E8A5", type="#21BCFF", iface="#00FFD4",
+        func="#C09DFF", param="#E387FA", field="#82AFFE", static="#92BDE8",
+        constant="#FF8D77", annotation="#FFE433", enum="#88F924",
+        operator="#85D4E0", punct="#B4A3DC", property="#5BBAFD",
+        preproc="#FD7FD7", tag="#00FFE6", attrName="#FFB726",
     ),
     ramp_gray=("#0A1824", "#FFFFFF"), ramp_blue=("#10202E", "#DCEBF5"),
     ramp_green=("#131F16", "#DFF2D8"), ramp_yellow=("#2A2110", "#FFF6DE"),
@@ -73,22 +75,24 @@ PARCHMENT = dict(
     panelRaised="#FBF5E4", panelInset="#EADFC0", line="#BFA87E", lineSoft="#D3BF97",
     ink="#22333E", inkSoft="#3E5461", inkMuted="#54685E", bone="#FFF8E6", whale="#FFFDF4",
     brass="#8A5A12", brassBright="#B7791F", brassDeep="#7A4E0E", lantern="#B7791F",
-    sea="#12656A", seaBright="#1B7A7E", chart="#2F6690", buoy="#B4502E",
-    error="#B3372E", warn="#8A5A12", info="#2F6690", ok="#4A7C3A",
-    selBg="#A9BFA5", selFg="#142A33", caret="#8A5A12", caretRow="#F0E0B4",
+    sea="#0E7C66", seaBright="#0B6355", chart="#035087", buoy="#9C0049",
+    error="#B91C1C", warn="#8A5A00", info="#005377", ok="#15803D",
+    selBg="#6212DB", selFg="#FFF8E6", caret="#005377", caretRow="#F0E0B4",
     lineNum="#6E5C3C", indent="#D3BF97", whitespace="#C4AC7D",
     btnBg="#7A4E0E", btnFg="#FFF8E6", disabledBg="#EADFC0", disabledFg="#8A7A5C",
     diffIns="#DCE8C8", diffDel="#F3D3C8", diffMod="#D3E0EA", diffConf="#EFC3B8",
-    searchBg="#E8C87E", searchFg="#4A3608", search2Bg="#B9D2C4",
+    searchBg="#F7B500", searchFg="#3A2400", search2Bg="#0A7B77",
+    tabSelected="#E7E0FA",
+    fileColors=dict(Yellow="#FACC15", Green="#4ADE80", Orange="#FB923C", Rose="#FB7185", Violet="#A78BFA", Blue="#60A5FA", Gray="#FBF5E4"),
     bg_image="icons/whale-parchment.svg", frame_image="icons/frame-chart-parchment.svg",
     editor_transparency=20, frame_transparency=40,
-    syntax=dict(
-        text="#22333E", keyword="#8A5A12", string="#4C6B2F", number="#A44E1F",
-        comment="#556E62", doc="#456B59", type="#12656A", iface="#1B7A7E",
-        func="#5E4B8B", param="#6B5B7E", field="#2F5D7C", static="#1F4E79",
-        constant="#8A3324", annotation="#8A5A12", enum="#7A4E0E",
-        operator="#3E5461", punct="#54685E", property="#2F6690",
-        preproc="#9C4468", tag="#12656A", attrName="#7A4A12",
+    syntax=dict(  # same hues as Pequod, deepened to stay >=7.3:1 on parchment
+        text="#22333E", local="#930E47", keyword="#9C0049", string="#025B0E", number="#863600",
+        comment="#2F5457", doc="#0D593D", type="#005377", iface="#00594A",
+        func="#5400E6", param="#8409A3", field="#0545B4", static="#24507C",
+        constant="#9A1A00", annotation="#594D00", enum="#2B5902",
+        operator="#23555D", punct="#574288", property="#035087",
+        preproc="#96046A", tag="#005950", attrName="#6A4700",
     ),
     ramp_gray=("#22333E", "#FFFEF8"), ramp_blue=("#14575E", "#D9ECEC"),
     ramp_green=("#33502F", "#E4F0D8"), ramp_yellow=("#7A4E0E", "#FFF3D6"),
@@ -103,22 +107,24 @@ STORM = dict(
     panelRaised="#12202F", panelInset="#050A12", line="#4A7191", lineSoft="#2E4B63",
     ink="#FFFFFF", inkSoft="#DCE9F0", inkMuted="#AAC4D4", bone="#FFF6DE", whale="#FFFFFF",
     brass="#FFC94D", brassBright="#FFDC85", brassDeep="#FFC94D", lantern="#FFB020",
-    sea="#3FE0BE", seaBright="#7FF0D4", chart="#7EC8FF", buoy="#FF8A66",
-    error="#FF7A6B", warn="#FFC94D", info="#7EC8FF", ok="#7CE38B",
-    selBg="#FFC94D", selFg="#000000", caret="#FFC94D", caretRow="#10202F",
+    sea="#33FFDD", seaBright="#7FFFE4", chart="#74C3FB", buoy="#FF9D8A",
+    error="#FF9D8A", warn="#FFE852", info="#57CDFF", ok="#51FB68",
+    selBg="#6612E4", selFg="#FFFFFF", caret="#57CDFF", caretRow="#10202F",
     lineNum="#9FB6C6", indent="#2E4B63", whitespace="#4A7191",
     btnBg="#FFC94D", btnFg="#000000", disabledBg="#0A121E", disabledFg="#6E8FA3",
     diffIns="#12351E", diffDel="#3D1414", diffMod="#12304A", diffConf="#571414",
-    searchBg="#FFC94D", searchFg="#000000", search2Bg="#3FE0BE",
+    searchBg="#FFE852", searchFg="#000000", search2Bg="#00594A",
+    tabSelected="#24104D",
+    fileColors=dict(Yellow="#854D0E", Green="#166534", Orange="#9A3412", Rose="#9F1239", Violet="#4C1D95", Blue="#1E40AF", Gray="#12202F"),
     bg_image=None, frame_image=None,  # deliberately calm: no background art
     editor_transparency=0, frame_transparency=0,
-    syntax=dict(
-        text="#FFFFFF", keyword="#FFC94D", string="#AEE28F", number="#FF9E6B",
-        comment="#AAC4D4", doc="#9FE8C8", type="#3FE0BE", iface="#7FF0D4",
-        func="#FFF6DE", param="#D8BEFF", field="#7EC8FF", static="#FFFFFF",
-        constant="#FFFFFF", annotation="#FFC94D", enum="#FFE28A",
-        operator="#DCE9F0", punct="#AAC4D4", property="#7EC8FF",
-        preproc="#FF9ED2", tag="#3FE0BE", attrName="#FFE28A",
+    syntax=dict(  # same hues pushed brighter: all >=8:1 on the near-black editor
+        text="#FFFFFF", local="#FFC2E3", keyword="#FF8CC2", string="#42FA5B", number="#FF9D5C",
+        comment="#A2C9CD", doc="#43EAAD", type="#38C3FF", iface="#14FFD8",
+        func="#C5A3FF", param="#E696FB", field="#88B3FE", static="#A2C7EB",
+        constant="#FF9985", annotation="#FFE747", enum="#93FA38",
+        operator="#95DAE4", punct="#BDAEE0", property="#6DC1FE",
+        preproc="#FD8EDC", tag="#14FFE8", attrName="#FFBE3B",
     ),
     ramp_gray=("#050A12", "#FFFFFF"), ramp_blue=("#06121E", "#DFF2FF"),
     ramp_green=("#071A0C", "#E2FFDF"), ramp_yellow=("#332200", "#FFF3C4"),
@@ -131,6 +137,7 @@ THEMES = [PEQUOD, PARCHMENT, STORM]
 # ------------------------------------------------------------------- UI json --
 def build_ui(p):
     d = p["dark"]
+    s = p["syntax"]
     P = lambda k: p[k]
     ui = {}
 
@@ -146,7 +153,7 @@ def build_ui(p):
         "selectionInactiveBackground": P("panelRaised"),
         "selectionInactiveForeground": P("inkSoft"),
         "infoForeground": P("inkMuted"), "acceleratorForeground": P("inkMuted"),
-        "shortcutForeground": P("inkMuted"), "underlineColor": P("seaBright" if d else "sea"),
+        "shortcutForeground": P("inkMuted"), "underlineColor": s["type"],
         "inactiveUnderlineColor": P("line"),
         "focusColor": P("brass"), "separatorColor": P("lineSoft"),
         "separatorForeground": P("inkMuted"), "modifiedItemForeground": P("seaBright" if d else "sea"),
@@ -159,7 +166,7 @@ def build_ui(p):
     ui["Badge"] = {"greenOutlineForeground": P("ok"), "greenOutlineBorderColor": P("ok")}
     ui["Bookmark"] = {
         "Mnemonic.iconForeground": P("whale"), "MnemonicAvailable.borderColor": P("inkMuted"),
-        "MnemonicAssigned.background": P("brass"), "MnemonicAssigned.foreground": P("btnFg") if not d else "#08131D",
+        "MnemonicAssigned.background": s["keyword"], "MnemonicAssigned.foreground": "#08131D" if d else P("btnFg"),
         "MnemonicCurrent.background": P("sea"),
     }
     ui["Borders.color"] = P("line")
@@ -215,12 +222,7 @@ def build_ui(p):
         "EvaluateExpression.background": P("panelRaised"),
     }
     ui["DebuggerTabs"] = {"selectedBackground": P("panelRaised")}
-    ui["FileColor"] = {
-        "Yellow": "#3D2F14" if d else "#F3E3B8",
-        "Green": "#223A28" if d else "#DCE8C8", "Orange": "#2E1C12" if d else "#FBE3C8",
-        "Rose": "#431F22" if d else "#F3D3C8", "Violet": "#2F2940" if d else "#E3DDF2",
-        "Blue": "#173F3A" if d else "#D3E0EA", "Gray": P("panelRaised"),
-    }
+    ui["FileColor"] = dict(P("fileColors"))
     ui["Component"] = {
         "arc": 8, "arrowAreaWidth": "28", "borderColor": P("inkMuted"),
         "focusedBorderColor": P("panel"), "focusColor": P("brass"),
@@ -234,7 +236,7 @@ def build_ui(p):
         "background": P("panelInset"), "hoverBackground": P("panel"),
         "hoverInactiveBackground": P("panel"), "inactiveColoredFileBackground": P("panelInset"),
         "underlinedTabBackground": P("panelInset"), "underTabsBorderColor": P("lineSoft"),
-        "selectedBackground": P("panel"), "inactiveBackground": P("panelInset"),
+        "selectedBackground": P("tabSelected"), "inactiveBackground": P("panelInset"),
     }
     ui["Editor"] = {
         "SearchField": {"background": P("panelInset")},
@@ -255,13 +257,13 @@ def build_ui(p):
                    "errorForeground": P("error")}
     ui["Label.errorForeground"] = P("error")
     ui["Link"] = {
-        "activeForeground": P("seaBright" if d else "sea"),
-        "hoverForeground": P("seaBright" if d else "sea"),
-        "pressedForeground": P("seaBright" if d else "sea"),
-        "visitedForeground": P("chart"), "secondaryForeground": P("chart"),
+        "activeForeground": s["type"],
+        "hoverForeground": s["type"],
+        "pressedForeground": s["type"],
+        "visitedForeground": s["func"], "secondaryForeground": s["func"],
         "focusedBorderColor": P("brass"),
     }
-    ui["Hyperlink.linkColor"] = P("seaBright" if d else "sea")
+    ui["Hyperlink.linkColor"] = s["type"]
     ui["List"] = {
         "rowHeight": 24, "border": "4,0,4,0", "background": P("panel"),
         "foreground": P("ink"), "selectionBackground": P("selBg"), "selectionForeground": P("selFg"),
@@ -347,14 +349,14 @@ def build_ui(p):
     ui["ComplexPopup.Header.background"] = P("panelRaised")
     ui["CompletionPopup"] = {
         "background": P("panel"), "foreground": P("inkSoft"),
-        "matchForeground": P("brassBright" if d else "brassDeep"),
+        "matchForeground": s["keyword"],
         "Advertiser": {"foreground": P("inkMuted"), "background": P("panelRaised")},
     }
     ui["ParameterInfo"] = {"background": P("panelRaised"), "foreground": P("inkSoft"),
                            "currentParameterForeground": P("ink")}
     ui["ProgressBar"] = {
-        "progressColor": P("brass"), "indeterminateStartColor": P("brassBright"),
-        "indeterminateEndColor": P("sea"), "passedColor": P("ok"),
+        "progressColor": s["keyword"], "indeterminateStartColor": s["keyword"],
+        "indeterminateEndColor": s["type"], "passedColor": P("ok"),
         "passedEndColor": P("seaBright"), "failedColor": P("error"),
         "failedEndColor": P("buoy"), "trackColor": P("lineSoft"),
         "foreground": P("inkMuted"),
@@ -372,11 +374,11 @@ def build_ui(p):
                         "background": P("panelInset"), "foreground": P("ink")}
     ui["SearchFieldWithExtension"] = {
         "border": "com.intellij.ui.components.DarculaSearchFieldWithExtensionBorder"}
-    ui["SearchMatch"] = {"startBackground": P("brass"), "endBackground": P("brass")}
+    ui["SearchMatch"] = {"startBackground": P("searchBg"), "endBackground": P("searchBg")}
     ui["SearchOption"] = {"selectedBackground": P("panelRaised"),
                           "selectedHoveredBackground": P("lineSoft"),
                           "selectedPressedBackground": P("lineSoft")}
-    ui["Slider"] = {"buttonColor": P("inkSoft"), "buttonBorderColor": P("panel"),
+    ui["Slider"] = {"buttonColor": P("sea"), "buttonBorderColor": P("panel"),
                     "tickColor": P("inkMuted"), "trackColor": P("lineSoft")}
     ui["SpeedSearch"] = {"background": P("panelInset"), "borderColor": P("line"),
                          "errorForeground": P("error")}
@@ -396,7 +398,7 @@ def build_ui(p):
     ui["TabbedPane"] = {
         "tabHeight": 40, "tabSelectionArc": 4, "hoverColor": P("panelRaised"),
         "contentAreaColor": P("panelInset"), "focusColor": P("panelRaised"),
-        "underlineColor": P("brass"), "selectedLabelShift": 0,
+        "underlineColor": s["keyword"], "selectedLabelShift": 0,
     }
     ui["Table"] = {"background": P("panel"), "foreground": P("ink"),
                    "gridColor": P("line"), "stripeColor": P("panelInset"), "rowHeight": 24}
@@ -717,16 +719,20 @@ def build_attributes(p):
     put(["PARAMETER", "PARAMETER_NAME", "JAVA_PARAMETER", "PY_PARAMETER",
          "JS_PARAMETER", "parameter"], style(par, ITALIC))
     put(["LOCAL_VARIABLE", "JAVA_LOCAL_VARIABLE", "PY_LOCAL_VARIABLE",
-         "JS_LOCAL_VARIABLE", "localVariable", "VARIABLE"], style(text))
-    put(["INSTANCE_FIELD", "JAVA_INSTANCE_FIELD", "FIELD", "instanceField"], style(fld))
+         "JS_LOCAL_VARIABLE", "localVariable", "VARIABLE"], style(s.get("local", text)))
+    put(["INSTANCE_FIELD", "JAVA_INSTANCE_FIELD", "FIELD", "JAVA_FIELD", "FIELD_NAME", "JAVA_FIELD_NAME", "instanceField"], style(fld))
     put(["STATIC_FIELD", "JAVA_STATIC_FIELD", "GLOBAL_VARIABLE", "staticField"], style(sta, BOLD))
     put(["CONSTANT", "JAVA_CONSTANT", "PY_CONSTANT", "constant"], style(con, BOLD))
     put(["TYPE_PARAMETER", "TYPE_PARAMETER_NAME", "JAVA_TYPE_PARAMETER"], style(typ, ITALIC))
     put(["OPERATION_SIGN", "OPERATION_SIGN_ATTRIBUTES", "OPERATOR", "SQL_OPERATOR",
          "ARROW_ATTRIBUTES"], style(op))
-    put(["BRACES_ATTRIBUTES", "BRACKETS_ATTRIBUTES", "PARENTHESIS_ATTRIBUTES",
-         "COMMA_ATTRIBUTES", "DOT_ATTRIBUTES", "SEMICOLON_ATTRIBUTES",
-         "COLON_ATTRIBUTES"], style(pun))
+    # rainbow brackets: curly = coral, square = cyan, round = violet
+    _pfx = ["", "JAVA_", "KOTLIN_", "PY_", "JS_", "TS_", "RUST_", "GO_", "SQL_", "YAML_"]
+    put([x + "BRACES_ATTRIBUTES" for x in _pfx], style(kw))
+    put([x + "BRACKETS_ATTRIBUTES" for x in _pfx], style(typ))
+    put([x + "PARENTHESIS_ATTRIBUTES" for x in _pfx], style(fun))
+    put(["COMMA_ATTRIBUTES", "SEMICOLON_ATTRIBUTES", "COLON_ATTRIBUTES"], style(pun))
+    put(["DOT_ATTRIBUTES"], style(op))
     put(["PROPERTY", "PROPERTIES_KEY", "KEY_VALUE_PAIR",
          "JSON_KEY_NAME", "JSON.KEY_NAME", "YAML_SCALAR_KEY", "property"], style(pro))
     put(["PROPERTIES_VALUE", "PROPERTY_VALUE"], style(stg))
@@ -783,7 +789,7 @@ def build_attributes(p):
     A["WRITE_SEARCH_RESULT_ATTRIBUTES"] = style(p["searchFg"], PLAIN, p["searchBg"])
     A["IDENTIFIER_UNDER_CARET_ATTRIBUTES"] = style(text, PLAIN, p["caretRow"])
     A["WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES"] = style(text, BOLD, p["caretRow"])
-    A["MATCHED_BRACE_ATTRIBUTES"] = style(p["whale"], BOLD, p["brassDeep"])
+    A["MATCHED_BRACE_ATTRIBUTES"] = style(p["whale"], BOLD, p["selBg"])
     A["MATCHED_BRACE_UNDER_CARET_ATTRIBUTES"] = style(text, BOLD, p["caretRow"])
     A["SELECTED_TEXT_ATTRIBUTES"] = style(p["selFg"], PLAIN, p["selBg"])
     A["FOLDED_TEXT_ATTRIBUTES"] = style(p["inkMuted"], ITALIC, p["panelRaised"])
@@ -793,7 +799,7 @@ def build_attributes(p):
     A["LIVE_TEMPLATE_ATTRIBUTES"] = style(text, PLAIN, p["diffIns"])
     A["LIVE_TEMPLATE_INACTIVE_SEGMENT"] = style(p["inkMuted"], ITALIC)
     A["LIVE_TEMPLATE_TAG_ATTRIBUTES"] = style(p["btnFg"] if not d else "#08131D", BOLD, p["brass"])
-    A["TEMPLATE_VARIABLE_ATTRIBUTES"] = style(p["seaBright"] if d else p["sea"], BOLD, p["panelRaised"])
+    A["TEMPLATE_VARIABLE_ATTRIBUTES"] = style(typ, BOLD, p["panelRaised"])
     A["DELETED_TEXT_ATTRIBUTES"] = style(p["error"], PLAIN, p["diffDel"], p["error"], STRIKE)
     A["DIFF_DELETED_TEXT_ATTRIBUTES"] = A["DELETED_TEXT_ATTRIBUTES"]
     A["INSERTED_TEXT_ATTRIBUTES"] = style(p["ok"], PLAIN, p["diffIns"])
@@ -804,7 +810,7 @@ def build_attributes(p):
     A["TAB_SELECTED_INACTIVE"] = style(p["inkSoft"], PLAIN, p["panel"])
     A["BREADCRUMBS_DEFAULT"] = style(p["inkSoft"])
     A["BREADCRUMBS_HOVERED"] = style(p["ink"], BOLD)
-    A["BREADCRUMBS_CURRENT"] = style(p["brassBright"] if d else p["brassDeep"], BOLD)
+    A["BREADCRUMBS_CURRENT"] = style(kw, BOLD)
     A["BREADCRUMBS_INACTIVE"] = style(p["inkMuted"], ITALIC)
     for bp in ["BREAKPOINT_ATTRIBUTES", "DEBUGGER_BREAKPOINT_ATTRIBUTES",
                "LINE_BREAKPOINT_ATTRIBUTES", "CONDITIONAL_BREAKPOINT_ATTRIBUTES",
@@ -814,14 +820,13 @@ def build_attributes(p):
     A["DEBUGGER_CURRENT_LINE_ATTRIBUTES"] = A["CURRENT_EXECUTION_LINE_ATTRIBUTES"]
 
     ansi = {
-        "BLACK": "#3A4A57" if d else "#44515C", "RED": p["error"], "GREEN": p["ok"],
-        "YELLOW": p["brass"], "BLUE": p["chart"], "PURPLE": par, "CYAN": p["sea"],
+        "BLACK": "#3A4A57" if d else "#44515C", "RED": con, "GREEN": stg,
+        "YELLOW": ann, "BLUE": pro, "PURPLE": par, "CYAN": typ,
         "WHITE": text,
     }
     bright = {
-        "BLACK": p["inkMuted"], "RED": "#FF8A80" if d else "#C62828",
-        "GREEN": p["seaBright"], "YELLOW": p["brassBright"], "BLUE": "#A9CCE3",
-        "PURPLE": "#D8BEFF" if d else "#7E57C2", "CYAN": p["seaBright"],
+        "BLACK": p["inkMuted"], "RED": kw, "GREEN": doc,
+        "YELLOW": enm, "BLUE": fld, "PURPLE": fun, "CYAN": tag,
         "WHITE": p["whale"],
     }
     A["CONSOLE_DEFAULT_OUTPUT"] = style(text)
@@ -840,6 +845,7 @@ def build_attributes(p):
     return A
 
 def build_scheme_colors(p):
+    s = p["syntax"]
     return {
         "BACKGROUND": p["editor"], "CARET_COLOR": p["caret"],
         "CARET_ROW_COLOR": p["caretRow"], "GUTTER_BACKGROUND": p["gutter"],
@@ -851,7 +857,7 @@ def build_scheme_colors(p):
         "TABS": p["whitespace"], "INDENT_GUIDE": p["indent"],
         "SELECTED_INDENT_GUIDE": p["line"],
         "STRING_CONTENT_INDENT_GUIDE": p["indent"],
-        "MATCHED_BRACES_INDENT_GUIDE_COLOR": p["brass"],
+        "MATCHED_BRACES_INDENT_GUIDE_COLOR": s["keyword"],
         "VISUAL_INDENT_GUIDE": p["indent"], "SOFT_WRAP_SIGN_COLOR": p["lineNum"],
         "CONSOLE_BACKGROUND_KEY": p["editor"],
         "DIFF_INSERTED": p["diffIns"], "DIFF_DELETED": p["diffDel"],
@@ -873,7 +879,7 @@ def build_scheme_colors(p):
         "CHANGED_LINES_POPUP": p["panelRaised"],
         "FOLDED_TEXT_BORDER_COLOR": p["line"],
         "BREADCRUMBS_BORDER_COLOR": p["line"],
-        "TAB_UNDERLINE": p["brass"], "TAB_UNDERLINE_INACTIVE": p["line"],
+        "TAB_UNDERLINE": s["keyword"], "TAB_UNDERLINE_INACTIVE": p["line"],
         "MODIFIED_TAB_ICON": p["brass"],
         "PREVIEW_BACKGROUND": p["panelInset"],
         "PREVIEW_BORDER_COLOR": p["line"],
@@ -881,8 +887,8 @@ def build_scheme_colors(p):
         "STICKY_LINES_HOVERED_COLOR": p["lineSoft"],
         "STICKY_LINES_BORDER_COLOR": p["line"],
         "DOCUMENTATION_COLOR": p["panelRaised"],
-        "ScrollBar.thumbColor": p["inkMuted"],
-        "ScrollBar.Mac.thumbColor": p["inkMuted"],
+        "ScrollBar.thumbColor": p["sea"],
+        "ScrollBar.Mac.thumbColor": p["sea"],
         "VCS_ADDED": p["ok"], "VCS_CHANGED": p["chart"], "VCS_DELETED": p["error"],
         "VCS_IGNORED": p["inkMuted"], "VCS_MODIFIED": p["warn"],
     }

@@ -10,6 +10,7 @@
   ]]></description>
   <change-notes><![CDATA[
     <ul>
+      <li>1.1.0: Dracula-Colorful-inspired syntax rework — vivid, distinct hues per category (coral keywords, kelp strings, lantern numbers, bioluminescent cyan types, squid-violet functions, harpoon constants) at 7:1+ contrast, plus colorful selection, tabs, file colors, rainbow brackets and progress bars.</li>
       <li>Initial release: Pequod Night, Nantucket Parchment and Ahab's Storm.</li>
     </ul>
   ]]></change-notes>

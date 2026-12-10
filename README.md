@@ -5,13 +5,13 @@
 
 Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
 
-Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes). Reduced-code, full contrast: every primary text/syntax pair is WCAG ≥ 4.5:1, tuned for real all-day coding.
+Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes). Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
 
 ## Preview
 
 ![Pequod Nautical Themes — palette and code preview](docs/preview.png)
 
-*Rendered preview of all three variants: core palette, a Java sample in each theme's syntax colors, search/selection/error/warning chips, and the brass progress bar. Regenerate with `python3 tools/generate_preview.py` (see [Development](#development)).*
+*Rendered preview of all three variants: core palette, a Java sample in each theme's syntax colors, search/selection/error/warning chips, and the coral-to-cyan progress bar. Regenerate with `python3 tools/generate_preview.py` (see [Development](#development)).*
 
 ## Variants
 
@@ -27,14 +27,14 @@ Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + match
 |---|---|---|---|
 | Editor background | `#0D1F2E` | Ink (text) | `#DCE8E4` (13.3:1) |
 | Gutter | `#0A1A28` | Ink soft | `#ACC3C6` |
-| Panel | `#102636` | Brass (buttons/progress) | `#D9A441` / bright `#EFC25E` |
-| Panel raised | `#17344B` | Sea-teal accent | `#5FB8A6` |
-| Line / border | `#22455F` | Chart blue | `#7FB3D9` |
-| Bone / ivory | `#EDE3C8` / `#F6F0DD` | Buoy red-orange | `#E07A5F` |
-| Error / warning / ok | `#F0716B` / `#E8B34B` / `#8FBE6F` | Selection | `#1F4E68` on `#F6F0DD` |
-| Caret / caret row | `#EFC25E` / `#132E44` | Line numbers | `#7593A3` |
+| Panel | `#102636` | Brass (buttons) | `#8C6414` bg / `#D9A441` accent |
+| Panel raised | `#17344B` | Sea accent | `#2DD4BF` |
+| Line / border | `#22455F` | Chart blue | `#60BAFB` |
+| Bone / ivory | `#EDE3C8` / `#F6F0DD` | Buoy coral | `#FF907A` |
+| Error / warning / ok | `#FF6B5E` / `#FFE53D` / `#38FA52` | Selection | `#5D11D0` on `#F6F0DD` |
+| Caret (bioluminescent cyan) / caret row | `#3DC5FF` / `#132E44` | Line numbers | `#7593A3` |
 
-Syntax: keywords `#EFA83C` bold · strings `#A9C08B` · numbers `#ED9C6B` · comments `#82A5B1` italic · types `#6FC7B8` · functions `#EDE3C8` · fields `#A9CCE3` · parameters `#C0AFDF` · annotations `#E8B34B` · constants `#F6F0DD` bold.
+Syntax (Dracula-Colorful-inspired, sea-flavored — every hue its own color, all ≥7.3:1 on the editor): keywords coral `#FF85BE` bold · strings kelp `#2EFA49` · numbers lantern orange `#FF9147` · comments mist `#95C2C6` italic · doc seafoam `#30E8A5` · types bioluminescent cyan `#21BCFF` · interfaces aqua `#00FFD4` · functions squid violet `#C09DFF` · parameters orchid `#E387FA` · fields chart blue `#82AFFE` · statics ice `#92BDE8` · constants harpoon `#FF8D77` · annotations lantern yellow `#FFE433` · enums lime `#88F924` · operators pearl-cyan `#85D4E0` · punctuation lavender `#B4A3DC` · properties sky `#5BBAFD` · preprocessor magenta `#FD7FD7` · tags `#00FFE6` · attribute names marigold `#FFB726`. Rainbow brackets: coral `{ }`, cyan `[ ]`, violet `( )`.
 
 ### Nantucket Parchment (light)
 
@@ -43,29 +43,29 @@ Syntax: keywords `#EFA83C` bold · strings `#A9C08B` · numbers `#ED9C6B` · com
 | Editor background | `#F8F1DD` | Ink (text) | `#22333E` (11.6:1) |
 | Gutter | `#F0E5C6` | Panel / raised | `#F1E7CB` / `#FBF5E4` |
 | Line / border | `#BFA87E` | Brass | `#8A5A12` (buttons `#7A4E0E`) |
-| Sea-teal | `#12656A` | Chart blue | `#2F6690` |
-| Buoy | `#B4502E` | Error / ok | `#B3372E` / `#4A7C3A` |
-| Selection | `#A9BFA5` on `#142A33` | Line numbers | `#6E5C3C` |
+| Sea-teal | `#0E7C66` | Chart blue | `#035087` |
+| Buoy (keyword coral, deep) | `#9C0049` | Error / ok | `#B91C1C` / `#15803D` |
+| Selection | `#6212DB` on `#FFF8E6` | Line numbers | `#6E5C3C` |
 
-Syntax: keywords `#8A5A12` · strings `#4C6B2F` · numbers `#A44E1F` · comments `#556E62` · types `#12656A` · functions `#5E4B8B` · fields `#2F5D7C` · parameters `#6B5B7E` · constants `#8A3324`.
+Syntax: same sea hues deepened for parchment (all ≥7.3:1): keywords `#9C0049` · strings `#025B0E` · numbers `#863600` · comments `#2F5457` · doc `#0D593D` · types `#005377` · interfaces `#00594A` · functions `#5400E6` · parameters `#8409A3` · fields `#0545B4` · statics `#24507C` · constants `#9A1A00` · annotations `#594D00` · enums `#2B5902` · operators `#23555D` · punctuation `#574288` · properties `#035087` · preprocessor `#96046A` · tags `#005950` · attribute names `#6A4700`.
 
 ### Ahab's Storm (high contrast)
 
 | Token | Hex | Token | Hex |
 |---|---|---|---|
 | Editor background | `#04070C` | Ink (text) | `#FFFFFF` (20.2:1) |
-| Panel / raised | `#0A121E` / `#12202F` | Brass / caret / selection | `#FFC94D` (fg `#000000`) |
-| Line / border | `#4A7191` | Sea-teal | `#3FE0BE` |
-| Chart blue | `#7EC8FF` | Error / ok | `#FF7A6B` / `#7CE38B` |
+| Panel / raised | `#0A121E` / `#12202F` | Brass (buttons) / caret | `#FFC94D` / `#38C3FF` |
+| Line / border | `#4A7191` | Selection | `#6612E4` on `#FFFFFF` |
+| Chart blue | `#6DC1FE` | Error / ok | `#FF9985` / `#42FA5B` |
 
-Syntax: keywords `#FFC94D` · strings `#AEE28F` · numbers `#FF9E6B` · comments `#AAC4D4` · types `#3FE0BE` · functions `#FFF6DE` · parameters `#D8BEFF` · fields `#7EC8FF`. Worst text/background pair in this variant is 9.75:1.
+Syntax: same hues at maximum vividness (all ≥9.4:1): keywords `#FF8CC2` · strings `#42FA5B` · numbers `#FF9D5C` · comments `#A2C9CD` · doc `#43EAAD` · types `#38C3FF` · interfaces `#14FFD8` · functions `#C5A3FF` · parameters `#E696FB` · fields `#88B3FE` · statics `#A2C7EB` · constants `#FF9985` · annotations `#FFE747` · enums `#93FA38` · operators `#95DAE4` · punctuation `#BDAEE0` · properties `#6DC1FE` · preprocessor `#FD8EDC` · tags `#14FFE8` · attribute names `#FFBE3B`.
 
 ## What's inside
 
-- **Full New UI coverage** — tool windows, editor tabs, trees, lists, tables, popups/menus, completion, parameter info, status bar + breadcrumbs, main toolbar, buttons (brass default buttons), inputs, combo boxes, scrollbars, sliders, tabs with brass underline, notifications, tooltips, welcome screen, recent projects, run/debugger panels, VCS log graph, diff/merge, the profiler, and more.
+- **Full New UI coverage** — tool windows, editor tabs, trees, lists, tables, popups/menus, completion, parameter info, status bar + breadcrumbs, main toolbar, buttons (brass default buttons), inputs, combo boxes, scrollbars, sliders, tabs with coral underline, notifications, tooltips, welcome screen, recent projects, run/debugger panels, VCS log graph, diff/merge, the profiler, and more.
 - **Thorough editor schemes** (~180 attributes each) for Java, Kotlin, Python, JavaScript/TypeScript, Rust, Go, JSON, YAML, Markdown, XML/HTML, SQL and generic languages — plus console/ANSI colors (16-color palette + bright variants), diff & merge colors, debugger breakpoint/current-line colors, search highlights, matched-brace, inlay hints, hyperlinks, live templates, and error (wave), warning (wave), weak-warning/info (dotted underline) and deprecated (strikethrough) styles.
 - **Original artwork** — the white-whale editor watermark, empty-frame chart art, and plugin icon are generated SVGs (`tools/generate_assets.py`), faint enough to code over. Ahab's Storm ships without background images if you prefer it perfectly plain.
-- **Themed details** — brass progress bars, nautical icon tints (`ColorPalette`), themed selection colors for icons, brass search-match highlighting, and a lantern-amber TODO chip.
+- **Themed details** — coral-to-cyan progress bars, vivid file colors and squid-violet selection, rainbow brackets (coral/cyan/violet), nautical icon tints (`ColorPalette`), amber search-match highlighting, and a lantern-amber TODO chip.
 
 ## Install
 
@@ -77,7 +77,7 @@ Requires a JetBrains IDE based on IntelliJ Platform **2024.2 or newer** (builds 
    ```bash
    ./gradlew buildPlugin
    ```
-2. In the IDE: **Settings → Plugins → ⚙ (gear) → Install Plugin from Disk…** and select `build/distributions/pequod-theme-1.0.0.zip`.
+2. In the IDE: **Settings → Plugins → ⚙ (gear) → Install Plugin from Disk…** and select `build/distributions/pequod-theme-1.1.0.zip`.
 3. Restart if prompted, then **Settings → Appearance & Behavior → Appearance → Theme** → pick **Pequod Night**, **Nantucket Parchment**, or **Ahab's Storm**. The matching editor color scheme is selected automatically ("… Theme default" entries in the Editor color scheme dropdown).
 
 **For development:**
