@@ -1,0 +1,62 @@
+name: Sync Zed extension repo
+
+# Publishes the generated Zed extension (zed/) to its standalone distribution
+# repo, WillCraig/pequod-theme-zed, which the Zed extension store requires.
+# The dist repo is a pure export mirror -- never edit it by hand.
+#
+# Setup (one time): create a fine-grained PAT with Contents read/write on
+# WillCraig/pequod-theme-zed and add it to THIS repo as the
+# ZED_SYNC_TOKEN secret. Without it the workflow skips with a notice.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "zed/**"
+      - "tools/generate_zed.py"
+      - "tools/generate_themes.py"
+      - "LICENSE"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: github.repository == 'WillCraig/pequod-theme'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check sync token
+        id: token
+        env:
+          ZED_SYNC_TOKEN: ${{ secrets.ZED_SYNC_TOKEN }}
+        run: |
+          if [ -z "$ZED_SYNC_TOKEN" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ZED_SYNC_TOKEN secret not set -- skipping Zed extension sync"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.enabled == 'true'
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.enabled == 'true'
+        with:
+          repository: WillCraig/pequod-theme-zed
+          token: ${{ secrets.ZED_SYNC_TOKEN }}
+          path: dist-repo
+
+      - name: Sync zed/ into distribution repo
+        if: steps.token.outputs.enabled == 'true'
+        run: |
+          rsync -a --delete --exclude .git zed/ dist-repo/
+          cp LICENSE dist-repo/LICENSE
+          cd dist-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "already up to date"
+          else
+            git commit -m "Sync from pequod-theme@${GITHUB_SHA::7}"
+            git push
+          fi
