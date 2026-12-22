@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Zed theme is in sync with palettes
+        run: |
+          python3 tools/generate_zed.py
+          git diff --exit-code -- zed/themes/pequod.json
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:

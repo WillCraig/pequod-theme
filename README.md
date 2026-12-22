@@ -3,9 +3,9 @@
 > *“Call me Ishmael. Some years ago — never mind how long precisely — having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.”*
 > — Herman Melville, *Moby-Dick*
 
-Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
+Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs — and for the Zed editor: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
 
-Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes). Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
+Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes), with a Zed port (`zed/themes/pequod.json`) generated from the same palettes. Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
 
 ## Preview
 
@@ -87,12 +87,22 @@ Requires a JetBrains IDE based on IntelliJ Platform **2024.2 or newer** (builds 
 ./gradlew buildPlugin verifyPlugin
 ```
 
+### Zed
+
+The same three variants ship for Zed as a generated theme family ([`zed/themes/pequod.json`](zed/themes/pequod.json), schema v0.2.0 — full UI surfaces, syntax captures mapped from the JetBrains schemes, the same console/ANSI palette, diagnostics, diff and search colors):
+
+- **Dev extension:** in Zed's extensions page choose *Install Dev Extension* and select this repo's `zed/` directory, or copy the file to `~/.config/zed/themes/pequod.json` (macOS/Linux) and pick a variant in the theme selector.
+- **Distribution:** the Zed extension store requires each extension to live in its own repo, so `zed/` is auto-synced to [WillCraig/pequod-theme-zed](https://github.com/WillCraig/pequod-theme-zed) (a pure export mirror — never edit it by hand) by `.github/workflows/sync-zed-extension.yml`. Palettes are edited only here; CI fails if the generated Zed file is stale.
+
+Two JetBrains details have no Zed equivalent: the whale editor watermark/empty-frame artwork (Zed themes have no background images) and rainbow brackets (Zed has a single bracket capture, colored with the keyword coral).
+
 ## Development
 
 The theme JSON files, editor schemes, artwork and preview are all generated from Python sources — edit the generators, re-run them, rebuild:
 
 ```bash
 python3 tools/generate_themes.py    # themes/*.theme.json + colors/*.xml (+ contrast report)
+python3 tools/generate_zed.py       # zed/themes/pequod.json (same palettes, Zed port)
 python3 tools/generate_assets.py    # SVG artwork under src/main/resources/icons/
 python3 tools/generate_preview.py   # docs/preview.svg (+ .html; PNG via cairosvg)
 ./gradlew buildPlugin verifyPlugin
