@@ -3,9 +3,9 @@
 > *“Call me Ishmael. Some years ago — never mind how long precisely — having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.”*
 > — Herman Melville, *Moby-Dick*
 
-Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs — and for the Zed editor: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
+Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs — and for the Zed editor and T3 Code: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
 
-Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes), with a Zed port (`zed/themes/pequod.json`) generated from the same palettes. Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
+Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes), with generated Zed (`zed/themes/pequod.json`) and T3 Code (`t3/themes/`) ports from the same palettes. Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
 
 ## Preview
 
@@ -96,6 +96,15 @@ The same three variants ship for Zed as a generated theme family ([`zed/themes/p
 
 Two JetBrains details have no Zed equivalent: the whale editor watermark/empty-frame artwork (Zed themes have no background images) and rainbow brackets (Zed has a single bracket capture, colored with the keyword coral).
 
+### T3 Code
+
+The same three variants ship for [T3 Code](https://github.com/pingdotgg/t3code) as a generated theme collection ([`t3/themes/`](t3/themes) — theme file v1, shared collection `pequod-nautical-themes`, plus the Pequod syntax palette mapped onto T3 Code's code/diff token types):
+
+- **Full collection (recommended):** in T3 Code web/desktop open **Settings → Appearance → Add theme** and choose all three files in `t3/themes/` at once (import one at a time in Night → Parchment → Storm order to make Pequod Night the collection's default dark). They group into one **Pequod Nautical Themes** card with **Pequod Night** (dark), **Nantucket Parchment** (light) and **Ahab's Storm** (high-contrast dark) variants; the variant circles pick one. This path also applies the Pequod syntax colors.
+- **Server-wide default (environment theme):** from the repo root run `t3 theme set t3/themes/pequod-night.json` (or the `nantucket-parchment.json` / `ahabs-storm.json` path). Current T3 Code environment themes are single themes and do not carry the `collection` grouping or `syntax` block, so use **Add theme** for the full set. See [`t3/README.md`](t3/README.md).
+
+Two JetBrains details have no T3 Code theme equivalent: the whale watermark/frame artwork (imported theme JSON carries no background image) and rainbow brackets (one punctuation color; keyword coral is used, as in the Zed port).
+
 ## Development
 
 The theme JSON files, editor schemes, artwork and preview are all generated from Python sources — edit the generators, re-run them, rebuild:
@@ -103,6 +112,7 @@ The theme JSON files, editor schemes, artwork and preview are all generated from
 ```bash
 python3 tools/generate_themes.py    # themes/*.theme.json + colors/*.xml (+ contrast report)
 python3 tools/generate_zed.py       # zed/themes/pequod.json (same palettes, Zed port)
+python3 tools/generate_t3.py        # t3/themes/*.json (same palettes, T3 Code collection)
 python3 tools/generate_assets.py    # SVG artwork under src/main/resources/icons/
 python3 tools/generate_preview.py   # docs/preview.svg (+ .html; PNG via cairosvg)
 ./gradlew buildPlugin verifyPlugin

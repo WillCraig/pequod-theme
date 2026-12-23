@@ -16,6 +16,11 @@ jobs:
           python3 tools/generate_zed.py
           git diff --exit-code -- zed/themes/pequod.json
 
+      - name: Check T3 Code themes are in sync with palettes
+        run: |
+          python3 tools/generate_t3.py
+          git diff --exit-code -- t3/themes
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
