@@ -31,13 +31,18 @@ SCHEMA = "https://zed.dev/schema/themes/v0.2.0.json"
 
 
 def hx(c):
-    """Palette hex -> Zed 8-digit lowercase hex with opaque alpha."""
-    return c.lstrip("#").lower() + "ff"
+    """Palette hex -> Zed #rrggbbaa lowercase hex with opaque alpha.
+
+    Zed parses theme colours with gpui's Rgba parser, which requires the
+    leading `#` (the published JSON schema does not enforce it, so a file
+    without it still validates but the theme silently fails to load).
+    """
+    return "#" + c.lstrip("#").lower() + "ff"
 
 
 def alpha(c, aa):
-    """Palette hex -> Zed 8-digit lowercase hex with the given alpha."""
-    return c.lstrip("#").lower() + aa
+    """Palette hex -> Zed #rrggbbaa lowercase hex with the given alpha."""
+    return "#" + c.lstrip("#").lower() + aa
 
 
 def hl(color, bold=False, italic=False, bg=None):
@@ -306,6 +311,9 @@ def build_family():
 
 def check(family):
     hex8 = re.compile(r"^#[0-9a-f]{8}$")
+    # Catch bare hex too: the published schema accepts any string, but Zed
+    # requires the leading `#` or the whole theme fails to load.
+    colour_like = re.compile(r"^#?[0-9a-fA-F]{3,8}$")
     bad = []
 
     def walk(node, path):
@@ -315,7 +323,7 @@ def check(family):
         elif isinstance(node, list):
             for i, v in enumerate(node):
                 walk(v, f"{path}[{i}]")
-        elif isinstance(node, str) and node.startswith("#"):
+        elif isinstance(node, str) and colour_like.match(node):
             if not hex8.match(node):
                 bad.append(f"{path} = {node}")
 
