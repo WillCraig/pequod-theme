@@ -13,6 +13,22 @@ Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + match
 
 *Rendered preview of all three variants: core palette, a Java sample in each theme's syntax colors, search/selection/error/warning chips, and the coral-to-cyan progress bar. Regenerate with `python3 tools/generate_preview.py` (see [Development](#development)).*
 
+## Screenshots — Pequod in Zed
+
+Real full-window captures of the Zed port ([`zed/themes/pequod.json`](zed/themes/pequod.json)) in Zed 1.33, one per variant. Each shows the same small Rust project with the project panel, active tab, runnable indicator, git gutter and terminal ANSI colours.
+
+**Pequod Night — dark abyssal sea**
+
+![Pequod Night in Zed showing a Rust whaling-log sample](zed/screenshots/pequod-night.png)
+
+**Nantucket Parchment — light sea chart**
+
+![Nantucket Parchment in Zed showing a Rust whaling-log sample](zed/screenshots/nantucket-parchment.png)
+
+**Ahab's Storm — high-contrast storm dark**
+
+![Ahab's Storm in Zed showing a Rust whaling-log sample](zed/screenshots/ahabs-storm.png)
+
 ## Variants
 
 | Variant | Style | UI parent | Editor parent | Background art |
