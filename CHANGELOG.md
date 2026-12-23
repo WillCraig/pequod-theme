@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Zed port** — the same three variants (**Pequod Night**, **Nantucket Parchment**, **Ahab's Storm**) for the Zed editor (`zed/themes/pequod.json`, schema v0.2.0), generated from the canonical palettes in `tools/generate_themes.py` so JetBrains and Zed colors cannot drift. Full UI surface coverage (tabs, panels, toolbar, title/status bars, scrollbars), syntax captures mapped from the JetBrains schemes (bold/italic preserved), the same console/ANSI palette (dim variants derived toward the editor background), diagnostics, diff, and search colors; distributed via the auto-synced `WillCraig/pequod-theme-zed` repo for the Zed extension store. The JetBrains whale watermark artwork and rainbow brackets have no Zed equivalent (no background images; a single bracket capture).
+- **Real Zed screenshots** — full-window captures of all three variants in Zed 1.33 (`zed/screenshots/`), showing a Rust sample with the project panel, tabs, git gutter, runnable indicator and terminal ANSI palette; embedded in both READMEs.
 
 ## 1.1.0
 
