@@ -87,13 +87,10 @@ Syntax: same hues at maximum vividness (all ≥9.4:1): keywords `#FF8CC2` · str
 
 Requires a JetBrains IDE based on IntelliJ Platform **2024.2 or newer** (builds `242`–`263.*`).
 
-**From a built plugin zip:**
+**From a plugin zip:**
 
-1. Build it (or use a release artifact):
-   ```bash
-   ./gradlew buildPlugin
-   ```
-2. In the IDE: **Settings → Plugins → ⚙ (gear) → Install Plugin from Disk…** and select `build/distributions/pequod-theme-1.1.0.zip`.
+1. Download `pequod-theme-1.1.0.zip` from the [v1.1.0 release](https://github.com/WillCraig/pequod-theme/releases/tag/v1.1.0) (or build it with `./gradlew buildPlugin`; the zip lands in `build/distributions/`).
+2. In the IDE: **Settings → Plugins → ⚙ (gear) → Install Plugin from Disk…** and select `pequod-theme-1.1.0.zip`.
 3. Restart if prompted, then **Settings → Appearance & Behavior → Appearance → Theme** → pick **Pequod Night**, **Nantucket Parchment**, or **Ahab's Storm**. The matching editor color scheme is selected automatically ("… Theme default" entries in the Editor color scheme dropdown).
 
 **For development:**
