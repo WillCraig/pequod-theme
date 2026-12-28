@@ -34,6 +34,7 @@ intellijPlatform {
         description = providers.gradleProperty("pluginDescription")
         changeNotes = """
             <ul>
+              <li>1.1.0: Dracula-Colorful-inspired syntax rework — vivid, distinct hues per category (coral keywords, kelp strings, lantern numbers, bioluminescent cyan types, squid-violet functions, harpoon constants) at 7:1+ contrast, plus colorful selection, tabs, file colors, rainbow brackets and progress bars.</li>
               <li>Three nautical variants: Pequod Night, Nantucket Parchment, Ahab's Storm.</li>
               <li>Full UI themes and matching editor schemes for Java, Kotlin, Python, JS/TS, Rust, Go, JSON, YAML, Markdown, XML/HTML and SQL.</li>
               <li>Original engraved whale and chart SVG artwork, console/ANSI, diff, merge, debugger and VCS colours.</li>
