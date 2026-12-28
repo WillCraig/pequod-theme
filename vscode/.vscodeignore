@@ -1,0 +1,2 @@
+# Everything in this extension root ships; keep the ignore file itself out.
+.vscodeignore

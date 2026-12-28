@@ -7,6 +7,7 @@ The GitHub release is the source of truth for release artifacts:
 | --- | --- | --- |
 | JetBrains Marketplace | `pequod-theme-1.1.0.zip` | Blocked: needs a JetBrains account / vendor profile / permanent token (or manual upload) |
 | Zed extension store | `WillCraig/pequod-theme-zed` @ `b3e16b2` | Mirror synced; PR to `zed-industries/extensions` must be opened by a human (see below) |
+| VS Code Marketplace / Open VSX | `vscode/` → `pequod-theme-vscode.vsix` | Scaffold ready; CI builds the `.vsix` artifact; publishing needs publisher namespaces and tokens (human, see below) |
 | T3 Code | `pequod-theme-t3-1.1.0.zip` | Published as a release asset; T3 Code has no public theme registry, so install via **Settings → Appearance → Add theme** |
 
 ## JetBrains Marketplace
@@ -90,11 +91,43 @@ Checklist before opening the PR:
   `zed/screenshots/`.
 - Write the PR description and any replies yourself, in your own words.
 
+## VS Code Marketplace / Open VSX
+
+The VS Code extension lives in `vscode/` and is generated from the canonical
+palettes (`python3 tools/generate_vscode.py`). Unlike Zed, no separate mirror
+repo is required: both registries consume the same `.vsix`, which CI also
+builds as the `pequod-theme-vscode` workflow artifact.
+
+1. Create a publisher namespace matching `"publisher": "willcraig"` in
+   `vscode/package.json` on the
+   [VS Code Marketplace](https://marketplace.visualstudio.com/manage) and
+   [Open VSX](https://open-vsx.org/user-settings/namespaces) (or update the
+   `PUBLISHER` constant in `tools/generate_vscode.py` and rerun it).
+2. Build the package locally if needed:
+
+   ```bash
+   cd vscode
+   npx @vscode/vsce package --out ../pequod-theme-vscode.vsix
+   ```
+
+3. Publish (tokens are never committed):
+
+   ```bash
+   # VS Code Marketplace — Azure DevOps PAT with Marketplace > Manage scope
+   npx @vscode/vsce publish --packagePath ../pequod-theme-vscode.vsix -p "$VSCE_PAT"
+   # Open VSX — token from https://open-vsx.org/user-settings/tokens
+   npx ovsx publish ../pequod-theme-vscode.vsix -p "$OVSX_TOKEN"
+   ```
+
+4. Attach `pequod-theme-vscode.vsix` to the matching GitHub release so it is
+   installable without an account.
+
 ## T3 Code
 
 `pequod-theme-t3-1.1.0.zip` contains the three generated theme JSON files plus
 `t3/README.md`. Import all three via **Settings → Appearance → Add theme** to
 get the grouped **Pequod Nautical Themes** collection and Pequod syntax
-colours. T3 Code's built-in theme search reads Open VSX, so listing a VS Code
-format package there would be a separate target (publisher namespace and
-Open VSX/VS Code Marketplace token required).
+colours. T3 Code's built-in theme search reads Open VSX, so listing the VS Code
+format package on Open VSX (see the previous section) covers both T3 Code
+theme search and VS Code-compatible editors; it needs the Open VSX token and
+publisher namespace.

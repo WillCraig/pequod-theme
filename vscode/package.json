@@ -1,0 +1,58 @@
+{
+  "name": "pequod-theme",
+  "displayName": "Pequod Nautical Themes",
+  "description": "Three Moby-Dick-inspired themes: Pequod Night (abyssal dark), Nantucket Parchment (light sea chart) and Ahab's Storm (high-contrast dark). Generated from the same canonical palettes as the JetBrains, Zed and T3 Code ports.",
+  "version": "1.1.0",
+  "publisher": "willcraig",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "light",
+    "high-contrast",
+    "nautical",
+    "moby-dick"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WillCraig/pequod-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/WillCraig/pequod-theme/issues"
+  },
+  "homepage": "https://github.com/WillCraig/pequod-theme",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0D1F2E",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "pequod-night",
+        "label": "Pequod Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/pequod-night-color-theme.json"
+      },
+      {
+        "id": "nantucket-parchment",
+        "label": "Nantucket Parchment",
+        "uiTheme": "vs",
+        "path": "./themes/nantucket-parchment-color-theme.json"
+      },
+      {
+        "id": "ahabs-storm",
+        "label": "Ahab's Storm",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ahabs-storm-color-theme.json"
+      }
+    ]
+  }
+}

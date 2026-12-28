@@ -3,9 +3,9 @@
 > *“Call me Ishmael. Some years ago — never mind how long precisely — having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.”*
 > — Herman Melville, *Moby-Dick*
 
-Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs — and for the Zed editor and T3 Code: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
+Three Moby-Dick-inspired themes for IntelliJ IDEA and other JetBrains IDEs — and for the Zed editor, VS Code and T3 Code: abyssal sea blues, storm greys, weathered brass and rope, bone and ivory scrimshaw, faded parchment charts, lantern amber — and a white whale watching over your editor.
 
-Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes), with generated Zed (`zed/themes/pequod.json`) and T3 Code (`t3/themes/`) ports from the same palettes. Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
+Built as a proper IntelliJ Platform theme plugin (UI theme `.theme.json` + matching editor color schemes), with generated Zed (`zed/themes/pequod.json`), VS Code (`vscode/`) and T3 Code (`t3/themes/`) ports from the same palettes. Reduced-code, full contrast: every syntax color is WCAG ≥ 7:1 against its editor background (Dracula-Colorful-style vivid hues, sea-flavored), tuned for real all-day coding.
 
 ## Preview
 
@@ -118,6 +118,15 @@ The same three variants ship for [T3 Code](https://github.com/pingdotgg/t3code) 
 
 Two JetBrains details have no T3 Code theme equivalent: the whale watermark/frame artwork (imported theme JSON carries no background image) and rainbow brackets (one punctuation color; keyword coral is used, as in the Zed port).
 
+### VS Code
+
+The same three variants ship as a generated VS Code extension ([`vscode/`](vscode) — `package.json` contributing the three color themes, with matching README, preview and icon):
+
+- **Install from a `.vsix`:** build it with `cd vscode && npx @vscode/vsce package --out ../pequod-theme-vscode.vsix` (CI uploads the same package as the `pequod-theme-vscode` artifact), then install via **Extensions → … → Install from VSIX…** or `code --install-extension pequod-theme-vscode.vsix`, and pick **Pequod Night**, **Nantucket Parchment** or **Ahab's Storm** in the color theme picker.
+- **Distribution:** both the VS Code Marketplace and Open VSX consume a single `.vsix` packaged straight from this repo, so no mirror repo is needed — unlike Zed. Publishing needs the publisher namespace (`willcraig`) and tokens (human step, see [`docs/PUBLISHING.md`](docs/PUBLISHING.md)); listing on Open VSX also makes the theme appear in T3 Code's built-in theme search.
+
+VS Code themes use TextMate `tokenColors` and semantic token colours mapped from the JetBrains schemes, plus workbench colours and the same console/ANSI palette. Rainbow brackets work here through `editorBracketHighlight` (curly coral, square cyan, round violet). The whale watermark/frame artwork still has no VS Code theme equivalent (themes cannot add editor background images).
+
 ## Development
 
 The theme JSON files, editor schemes, artwork and preview are all generated from Python sources — edit the generators, re-run them, rebuild:
@@ -125,6 +134,7 @@ The theme JSON files, editor schemes, artwork and preview are all generated from
 ```bash
 python3 tools/generate_themes.py    # themes/*.theme.json + colors/*.xml (+ contrast report)
 python3 tools/generate_zed.py       # zed/themes/pequod.json (same palettes, Zed port)
+python3 tools/generate_vscode.py    # vscode/ (VS Code themes + package.json, synced docs)
 python3 tools/generate_t3.py        # t3/themes/*.json (same palettes, T3 Code collection)
 python3 tools/generate_assets.py    # SVG artwork under src/main/resources/icons/
 python3 tools/generate_preview.py   # docs/preview.svg (+ .html; PNG via cairosvg)
@@ -135,7 +145,7 @@ Notes for contributors:
 
 - Editor scheme resources are named `*.xml` (not `.icls`): the platform's bundled-scheme loader appends `.xml` to extension paths that don't already end with it.
 - Scheme parents must be `Darcula` or `Default` — other builtin scheme names (e.g. "High contrast") don't resolve through `DefaultColorSchemesManager` and break bundled-scheme loading.
-- CI (`.github/workflows/build.yml`) runs `buildPlugin` + `verifyPlugin` on every push and pull request.
+- CI (`.github/workflows/build.yml`) runs `buildPlugin` + `verifyPlugin` on every push and pull request, checks that the generated Zed, VS Code and T3 Code outputs match the palettes, and uploads both the plugin zip and the VS Code `.vsix` artifacts.
 - Store submission steps and listing details: [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
 
 ## License
