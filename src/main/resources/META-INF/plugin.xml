@@ -1,4 +1,4 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/WillCraig/pequod-theme">
   <id>com.willcraig.pequod.themes</id>
   <name>Pequod Nautical Themes</name>
   <vendor>Will Craig</vendor>
@@ -11,10 +11,12 @@
   <change-notes><![CDATA[
     <ul>
       <li>1.1.0: Dracula-Colorful-inspired syntax rework — vivid, distinct hues per category (coral keywords, kelp strings, lantern numbers, bioluminescent cyan types, squid-violet functions, harpoon constants) at 7:1+ contrast, plus colorful selection, tabs, file colors, rainbow brackets and progress bars.</li>
-      <li>Initial release: Pequod Night, Nantucket Parchment and Ahab's Storm.</li>
+      <li>Three nautical variants: Pequod Night, Nantucket Parchment, Ahab's Storm.</li>
+      <li>Full UI themes and matching editor schemes for Java, Kotlin, Python, JS/TS, Rust, Go, JSON, YAML, Markdown, XML/HTML and SQL.</li>
+      <li>Original engraved whale and chart SVG artwork, console/ANSI, diff, merge, debugger and VCS colours.</li>
     </ul>
   ]]></change-notes>
-  <idea-version since-build="242" until-build="252.*"/>
+  <idea-version since-build="242" until-build="263.*"/>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
     <themeProvider id="com.willcraig.pequod.PequodNight" path="/themes/PequodNight.theme.json"/>

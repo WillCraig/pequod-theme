@@ -85,7 +85,7 @@ Syntax: same hues at maximum vividness (all ≥9.4:1): keywords `#FF8CC2` · str
 
 ## Install
 
-Requires a JetBrains IDE based on IntelliJ Platform **2024.2 or newer** (builds `242`–`252.*`).
+Requires a JetBrains IDE based on IntelliJ Platform **2024.2 or newer** (builds `242`–`263.*`).
 
 **From a built plugin zip:**
 
