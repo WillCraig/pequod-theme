@@ -136,6 +136,7 @@ Notes for contributors:
 - Editor scheme resources are named `*.xml` (not `.icls`): the platform's bundled-scheme loader appends `.xml` to extension paths that don't already end with it.
 - Scheme parents must be `Darcula` or `Default` — other builtin scheme names (e.g. "High contrast") don't resolve through `DefaultColorSchemesManager` and break bundled-scheme loading.
 - CI (`.github/workflows/build.yml`) runs `buildPlugin` + `verifyPlugin` on every push and pull request.
+- Store submission steps and listing details: [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
 
 ## License
 
