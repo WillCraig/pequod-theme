@@ -4,9 +4,9 @@ name: Sync Zed extension repo
 # repo, WillCraig/pequod-theme-zed, which the Zed extension store requires.
 # The dist repo is a pure export mirror -- never edit it by hand.
 #
-# Setup (one time): create a fine-grained PAT with Contents read/write on
-# WillCraig/pequod-theme-zed and add it to THIS repo as the
-# ZED_SYNC_TOKEN secret. Without it the workflow skips with a notice.
+# Auth: a write-enabled SSH deploy key on WillCraig/pequod-theme-zed, stored
+# as the ZED_DEPLOY_KEY secret in THIS repo. Without it the workflow skips
+# with a notice.
 
 on:
   push:
@@ -23,30 +23,30 @@ jobs:
     if: github.repository == 'WillCraig/pequod-theme'
     runs-on: ubuntu-latest
     steps:
-      - name: Check sync token
-        id: token
+      - name: Check deploy key
+        id: key
         env:
-          ZED_SYNC_TOKEN: ${{ secrets.ZED_SYNC_TOKEN }}
+          ZED_DEPLOY_KEY: ${{ secrets.ZED_DEPLOY_KEY }}
         run: |
-          if [ -z "$ZED_SYNC_TOKEN" ]; then
+          if [ -z "$ZED_DEPLOY_KEY" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::ZED_SYNC_TOKEN secret not set -- skipping Zed extension sync"
+            echo "::notice::ZED_DEPLOY_KEY secret not set -- skipping Zed extension sync"
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v4
-        if: steps.token.outputs.enabled == 'true'
+        if: steps.key.outputs.enabled == 'true'
 
       - uses: actions/checkout@v4
-        if: steps.token.outputs.enabled == 'true'
+        if: steps.key.outputs.enabled == 'true'
         with:
           repository: WillCraig/pequod-theme-zed
-          token: ${{ secrets.ZED_SYNC_TOKEN }}
+          ssh-key: ${{ secrets.ZED_DEPLOY_KEY }}
           path: dist-repo
 
       - name: Sync zed/ into distribution repo
-        if: steps.token.outputs.enabled == 'true'
+        if: steps.key.outputs.enabled == 'true'
         run: |
           rsync -a --delete --exclude .git zed/ dist-repo/
           cp LICENSE dist-repo/LICENSE
